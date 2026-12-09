@@ -1,261 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d1b">
-  <meta name="description" content="A.R.O.N.A. — an AI English coach designed to make English practice more approachable through conversation and practical guidance.">
-  <title>A.R.O.N.A. — AI English Coach | Project Portfolio</title>
-  <style>
-    :root {
-      --bg: #080d1b;
-      --panel: rgba(17, 27, 51, .78);
-      --panel-2: #111d36;
-      --text: #eef3ff;
-      --muted: #a7b4d0;
-      --blue: #69a8ff;
-      --purple: #a88bff;
-      --line: rgba(154, 184, 255, .17);
-      --glow: 0 0 55px rgba(92, 145, 255, .18);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; color: var(--text); background:
-        radial-gradient(ellipse at 75% 5%, rgba(95, 105, 220, .18), transparent 32rem),
-        radial-gradient(ellipse at 5% 40%, rgba(40, 125, 210, .12), transparent 30rem), var(--bg);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.65;
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
-    header {
-      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(18px);
-      background: rgba(8, 13, 27, .76); border-bottom: 1px solid var(--line);
-    }
-    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { font-weight: 800; letter-spacing: .16em; font-size: .95rem; }
-    .brand span { color: var(--blue); }
-    .navlinks { display: flex; gap: 25px; color: var(--muted); font-size: .88rem; }
-    .navlinks a:hover { color: white; }
-    .hero { min-height: 680px; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 55px; padding-top: 70px; padding-bottom: 90px; }
-    .eyebrow { color: #a9c7ff; text-transform: uppercase; letter-spacing: .2em; font-size: .72rem; font-weight: 750; }
-    h1 { font-size: clamp(3.2rem, 8vw, 6.4rem); line-height: .98; letter-spacing: -.065em; margin: 18px 0 22px; }
-    h1 span { background: linear-gradient(100deg, #f3f6ff 15%, #85baff 55%, #b69aff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .lead { max-width: 590px; color: var(--muted); font-size: 1.1rem; }
-    .actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 32px; }
-    .btn { padding: 12px 19px; border-radius: 9px; font-weight: 700; font-size: .9rem; border: 1px solid var(--line); transition: .2s; }
-    .btn.primary { background: linear-gradient(110deg, #4e8fe8, #806be0); border: 0; box-shadow: 0 10px 35px rgba(86, 119, 230, .25); }
-    .btn:hover { transform: translateY(-2px); }
-    .visual { position: relative; min-height: 390px; display: grid; place-items: center; }
-    .orbit { width: min(360px, 82vw); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(132, 173, 255, .25); display: grid; place-items: center; position: relative; box-shadow: var(--glow), inset 0 0 60px rgba(94, 133, 255, .08); }
-    .orbit:before, .orbit:after { content: ""; position: absolute; border: 1px solid rgba(132, 173, 255, .16); border-radius: 50%; inset: 27px; }
-    .orbit:after { inset: 58px; }
-    .core { width: 150px; height: 150px; border-radius: 34% 66% 58% 42% / 42% 39% 61% 58%; background: linear-gradient(145deg, rgba(117, 177, 255, .95), rgba(128, 102, 220, .88)); box-shadow: 0 0 70px rgba(102, 142, 255, .5), inset 0 0 30px rgba(255,255,255,.22); display: grid; place-items: center; font-size: 2.3rem; font-weight: 900; letter-spacing: .08em; animation: float 6s ease-in-out infinite; }
-    .orbit-label { position: absolute; padding: 8px 12px; border: 1px solid var(--line); background: rgba(12, 22, 43, .9); border-radius: 8px; color: #dce8ff; font-size: .76rem; }
-    .l1 { top: 12%; left: -7%; } .l2 { right: -8%; top: 27%; } .l3 { bottom: 12%; left: 2%; }
-    @keyframes float { 50% { transform: translateY(-12px) rotate(5deg); } }
-    section { padding: 82px 0; border-top: 1px solid var(--line); }
-    .section-head { max-width: 680px; margin-bottom: 35px; }
-    h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.045em; line-height: 1.1; margin: 10px 0 14px; }
-    .section-head p, .muted { color: var(--muted); }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
-    .card { background: linear-gradient(145deg, rgba(20, 33, 61, .86), rgba(12, 20, 39, .88)); border: 1px solid var(--line); border-radius: 15px; padding: 24px; box-shadow: 0 12px 35px rgba(0,0,0,.12); }
-    .icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; color: #c8dcff; background: rgba(101, 151, 255, .13); border: 1px solid rgba(120, 165, 255, .2); font-size: 1.15rem; }
-    h3 { margin: 17px 0 8px; font-size: 1.08rem; }
-    .card p { color: var(--muted); font-size: .92rem; margin: 0; }
-    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: start; }
-    .statement { font-size: 1.25rem; color: #dce7ff; line-height: 1.55; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
-    .pill { color: #c8d9f8; border: 1px solid var(--line); border-radius: 99px; padding: 7px 12px; font-size: .78rem; background: rgba(16, 29, 55, .6); }
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; counter-reset: step; }
-    .step { padding: 20px; border-left: 1px solid rgba(123, 165, 255, .4); background: rgba(15, 26, 49, .55); border-radius: 0 12px 12px 0; }
-    .step strong { display: block; color: #9fc4ff; font-size: .75rem; letter-spacing: .12em; margin-bottom: 10px; }
-    .step p { color: var(--muted); font-size: .88rem; margin-bottom: 0; }
-    .tech { display: flex; flex-wrap: wrap; gap: 12px; }
-    .tech span { padding: 12px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: #dce7ff; }
-    .showcase { min-height: 280px; border: 1px dashed rgba(144, 177, 255, .35); border-radius: 16px; background: linear-gradient(135deg, rgba(36, 58, 99, .35), rgba(26, 26, 63, .28)); display: grid; place-items: center; text-align: center; padding: 30px; }
-    .showcase strong { display: block; font-size: 1.2rem; margin-bottom: 8px; }
-    .showcase p { max-width: 500px; color: var(--muted); margin: 0; }
-    .future { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
-    .future .card { display: flex; gap: 15px; align-items: flex-start; }
-    .future .icon { flex: 0 0 42px; }
-    footer { border-top: 1px solid var(--line); padding: 30px 0 42px; color: var(--muted); font-size: .85rem; }
-    .footer-row { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
-    @media (max-width: 800px) {
-      .hero { grid-template-columns: 1fr; gap: 15px; padding-top: 65px; }
-      .visual { min-height: 330px; }
-      .grid { grid-template-columns: repeat(2, 1fr); }
-      .steps { grid-template-columns: repeat(2, 1fr); }
-      .about, .future { grid-template-columns: 1fr; }
-      .navlinks { gap: 13px; font-size: .78rem; }
-    }
-    @media (max-width: 520px) {
-      .wrap { width: min(100% - 30px, 1120px); }
-      .navlinks a:nth-child(2), .navlinks a:nth-child(3) { display: none; }
-      .grid, .steps { grid-template-columns: 1fr; }
-      .hero { min-height: auto; padding-bottom: 55px; }
-      section { padding: 62px 0; }
-      .orbit { width: 290px; }
-      .core { width: 125px; height: 125px; }
-      .l1 { left: -2%; } .l2 { right: -2%; }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
-  </style>
-</head>
-<body>
-  <header>
-    <nav class="wrap">
-      <a class="brand" href="#home">A.R.O.N.A<span>.</span></a>
-      <div class="navlinks">
-        <a href="#about">About</a><a href="#features">Features</a><a href="#technology">Technology</a><a href="#roadmap">Roadmap</a>
-      </div>
-    </nav>
-  </header>
-
-  <main>
-    <div class="wrap hero" id="home">
-      <div>
-        <div class="eyebrow">AI project portfolio · English learning</div>
-        <h1>Meet <span>A.R.O.N.A.</span></h1>
-        <p class="lead">An AI-powered English coach built to make practicing English more approachable, practical, and conversational.</p>
-        <div class="actions">
-          <a class="btn primary" href="#about">Explore the project ↗</a>
-          <a class="btn" href="#features">Discover features</a>
-        </div>
-      </div>
-      <div class="visual" aria-label="Abstract futuristic AI visual">
-        <div class="orbit">
-          <div class="core">AI</div>
-          <div class="orbit-label l1">Learn naturally</div>
-          <div class="orbit-label l2">Practice daily</div>
-          <div class="orbit-label l3">Build confidence</div>
-        </div>
-      </div>
-    </div>
-
-    <section id="about">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">01 / Project overview</div>
-          <h2>Technology with a clear purpose.</h2>
-          <p>A.R.O.N.A. was created around one simple idea: English learning should feel less intimidating and more like a useful conversation.</p>
-        </div>
-        <div class="about">
-          <div>
-            <p class="statement">A.R.O.N.A. stands for an AI English-coaching experience that helps learners strengthen the way they understand and use English.</p>
-            <p class="muted">Rather than focusing only on definitions or memorization, the project is designed to support practical communication through an interactive AI chat experience.</p>
-          </div>
-          <div class="card">
-            <div class="eyebrow">Project at a glance</div>
-            <h3>A.R.O.N.A. — AI English Coach</h3>
-            <p>An independently developed web-based AI assistant.</p>
-            <div class="pill-row">
-              <span class="pill">AI conversation</span><span class="pill">English practice</span><span class="pill">Web application</span><span class="pill">Responsive design</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="features">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">02 / Core capabilities</div>
-          <h2>Made for real communication.</h2>
-          <p>The experience focuses on useful English skills learners can apply in everyday situations.</p>
-        </div>
-        <div class="grid">
-          <article class="card"><div class="icon">✦</div><h3>AI conversations</h3><p>Practice expressing ideas through an interactive conversation with an AI coach.</p></article>
-          <article class="card"><div class="icon">Aa</div><h3>Grammar guidance</h3><p>Get help understanding grammar and improving sentence construction.</p></article>
-          <article class="card"><div class="icon">文</div><h3>Vocabulary support</h3><p>Explore word meanings and learn how vocabulary works in context.</p></article>
-          <article class="card"><div class="icon">↗</div><h3>Communication practice</h3><p>Build familiarity with clearer, more natural ways to communicate in English.</p></article>
-          <article class="card"><div class="icon">◎</div><h3>Accessible web experience</h3><p>Use a browser-based interface designed to make practice straightforward.</p></article>
-          <article class="card"><div class="icon">⌁</div><h3>Practical learning support</h3><p>Get patient, focused assistance with English questions and learning goals.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="process">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">03 / How it works</div>
-          <h2>A simple learning loop.</h2>
-          <p>A.R.O.N.A. is designed to keep the interaction direct and easy to follow.</p>
-        </div>
-        <div class="steps">
-          <div class="step"><strong>STEP 01</strong><h3>Start a conversation</h3><p>The learner asks a question or chooses something they want to practice.</p></div>
-          <div class="step"><strong>STEP 02</strong><h3>Receive guidance</h3><p>The AI generates a response based on the learner's message.</p></div>
-          <div class="step"><strong>STEP 03</strong><h3>Understand and apply</h3><p>The learner uses the explanation or example to improve their English.</p></div>
-          <div class="step"><strong>STEP 04</strong><h3>Keep practicing</h3><p>Continue with another question, example, or conversation.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="technology">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">04 / Technology stack</div>
-          <h2>Built for the web.</h2>
-          <p>The project combines a lightweight front end with a hosted AI service and server-side API handling.</p>
-        </div>
-        <div class="tech">
-          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Groq API</span><span>Vercel</span><span>Serverless Functions</span>
-        </div>
-        <div class="card" style="margin-top:20px">
-          <h3>Architecture overview</h3>
-          <p>Browser interface → Vercel serverless API → Groq-compatible chat completions endpoint → AI response returned to the interface. API credentials are intended to remain on the server rather than in public front-end code.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="showcase">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">05 / Product showcase</div>
-          <h2>See A.R.O.N.A. in action.</h2>
-          <p>Add real screenshots of the application here to demonstrate the interface and its features.</p>
-        </div>
-        <div class="showcase">
-          <div><strong>Application screenshot area</strong><p>Replace this section with screenshots of your A.R.O.N.A. home screen, chat interface, and an example English-coaching conversation.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="roadmap">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">06 / Future direction</div>
-          <h2>Room to grow.</h2>
-          <p>Possible next steps for expanding the project while keeping its original purpose focused on English learning.</p>
-        </div>
-        <div class="future">
-          <div class="card"><div class="icon">◉</div><div><h3>Personalized learning</h3><p>Build on learner preferences and progress to make practice more relevant.</p></div></div>
-          <div class="card"><div class="icon">♫</div><div><h3>Voice interaction</h3><p>Explore spoken conversations to support listening and speaking practice.</p></div></div>
-          <div class="card"><div class="icon">▤</div><div><h3>Learning activities</h3><p>Add structured exercises for grammar, vocabulary, and everyday communication.</p></div></div>
-          <div class="card"><div class="icon">⌂</div><div><h3>Improved accessibility</h3><p>Continue refining the interface for different screen sizes and learning needs.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="closing">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">07 / Closing statement</div>
-          <h2>Learn with confidence. Communicate with purpose.</h2>
-          <p>A.R.O.N.A. brings conversational AI and practical English support together in one accessible web project. Its goal is simple: help make every practice session a step toward clearer communication.</p>
-        </div>
-        <a class="btn primary" href="#home">Back to top ↑</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap footer-row">
-      <span>© <span id="year"></span> A.R.O.N.A. — AI English Coach</span>
-      <span>Project portfolio · Designed for the future of learning</span>
-    </div>
-  </footer>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d19"><title>Chatty — AI English Coach | Portfolio</title>
+<style>
+:root{--bg:#080d19;--panel:#111d34;--text:#f1f5ff;--muted:#aab7d0;--blue:#79baff;--violet:#ac91ff;--line:#293958}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#252957 0,transparent 35rem),var(--bg);color:var(--text);font:16px/1.65 system-ui, sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 36px));margin:auto}header{position:sticky;top:0;background:#080d19df;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:5}nav{height:68px;display:flex;align-items:center;justify-content:space-between}.logo{font-weight:900;letter-spacing:.14em}.logo span{color:var(--blue)}.links{display:flex;gap:22px;color:var(--muted);font-size:.88rem}.hero{min-height:610px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px;padding:70px 0}.kicker{color:#a9caff;text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;font-weight:800}h1{font-size:clamp(3.4rem,8vw,6rem);line-height:.98;letter-spacing:-.07em;margin:18px 0}h1 span{background:linear-gradient(100deg,#fff,#83baff,#b49aff);color:transparent;background-clip:text}.lead{color:var(--muted);font-size:1.12rem;max-width:560px}.btn{display:inline-block;padding:12px 18px;border:1px solid var(--line);border-radius:9px;font-weight:700;margin:12px 8px 0 0}.primary{background:linear-gradient(110deg,#4d91e8,#806cdb);border:0}.visual{display:grid;place-items:center;min-height:350px}.orb{width:min(330px,80vw);aspect-ratio:1;border:1px solid #5471a0;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 70px #557de733,inset 0 0 50px #557de722}.orb:before,.orb:after{content:"";position:absolute;inset:28px;border:1px solid #5471a055;border-radius:50%}.orb:after{inset:58px}.core{width:145px;height:145px;border-radius:38% 62% 58% 42%;display:grid;place-items:center;background:linear-gradient(140deg,#80c2ff,#8069df);font-size:2.6rem;font-weight:900;box-shadow:0 0 60px #789aff88}.tag{position:absolute;background:#14223b;border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:.75rem}.t1{top:12%;left:-5%}.t2{right:-7%;top:30%}.t3{bottom:12%;left:2%}section{padding:76px 0;border-top:1px solid var(--line)}.head{max-width:680px;margin-bottom:30px}h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.04em;margin:10px 0}p{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(145deg,#172744,#0e182b);border:1px solid var(--line);border-radius:14px;padding:22px}.ico{width:40px;height:40px;border-radius:11px;background:#4269a633;border:1px solid #668bc455;display:grid;place-items:center;color:#d6e5ff;font-weight:800}.card h3{margin:14px 0 6px}.card p{margin:0;font-size:.9rem}.about,.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.quote{font-size:1.25rem;color:#e0eaff}.chips,.stack{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.chip,.stack span{border:1px solid var(--line);background:#14223b;border-radius:30px;padding:7px 12px;font-size:.78rem;color:#d6e5ff}.stack span{border-radius:9px;padding:11px 15px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{padding:18px;background:#111d34;border-left:2px solid var(--blue);border-radius:0 10px 10px 0}.step b{font-size:.74rem;color:var(--blue);letter-spacing:.1em}.step p{font-size:.87rem}.showcase{min-height:230px;border:1px dashed #5574a5;border-radius:14px;display:grid;place-items:center;text-align:center;padding:28px;background:#17274455}.showcase p{max-width:540px}.note{margin-top:18px}.road{display:flex;gap:13px}.road .ico{flex:none}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.85rem}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:780px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.about,.split{grid-template-columns:1fr}}@media(max-width:520px){.links{gap:12px;font-size:.76rem}.links a:nth-child(2),.links a:nth-child(3){display:none}.grid,.steps{grid-template-columns:1fr}.orb{width:280px}.core{width:120px;height:120px}section{padding:58px 0}}
+</style></head><body>
+<header><nav class="wrap"><a class="logo" href="#home">CHAT<span>TY.</span></a><div class="links"><a href="#overview">Overview</a><a href="#features">Features</a><a href="#workflow">Workflow</a><a href="#technology">Technology</a></div></nav></header>
+<main>
+<div class="wrap hero" id="home"><div><div class="kicker">AI project portfolio · Language learning</div><h1>Introducing <span>Chatty.</span></h1><p class="lead">An interactive English-learning assistant concept designed to help learners practice communication, improve writing, and build vocabulary with AI support.</p><a class="btn primary" href="#overview">Explore the project ↗</a><a class="btn" href="#features">View capabilities</a></div><div class="visual"><div class="orb"><div class="core">C</div><div class="tag t1">Practice freely</div><div class="tag t2">Learn in context</div><div class="tag t3">Build confidence</div></div></div></div>
+<section id="overview"><div class="wrap"><div class="head"><div class="kicker">01 / Project overview</div><h2>English practice, made interactive.</h2><p>Chatty brings several English-learning activities together in one approachable interface, helping learners explore English through conversation and guided practice.</p></div><div class="about"><div><div class="quote">“A friendly place to practice English, explore new words, and become more confident communicating.”</div><p>The shared demonstration presents Chatty as a custom learning experience assembled with Google Gemini. It is a project concept, not an official Google product.</p></div><div class="card"><div class="kicker">Project at a glance</div><h3>Chatty — AI English Coach</h3><p>A Gemini-created interactive English-learning experience.</p><div class="chips"><span class="chip">English learning</span><span class="chip">AI assistance</span><span class="chip">Interactive tools</span><span class="chip">Learning tracker</span></div></div></div></div></section>
+<section id="features"><div class="wrap"><div class="head"><div class="kicker">02 / Main features</div><h2>Multiple ways to practice.</h2><p>The shared preview highlights activities supporting different parts of English learning.</p></div><div class="grid">
+<div class="card"><div class="ico">↔</div><h3>Free Conversation</h3><p>Practice everyday English through open-ended conversations with the AI coach.</p></div>
+<div class="card"><div class="ico">Aa</div><h3>Grammar & Writing Fixer</h3><p>Review sentences, correct grammar, and make writing clearer.</p></div>
+<div class="card"><div class="ico">◇</div><h3>Roleplay Practice</h3><p>Explore common communication situations through guided roleplay.</p></div>
+<div class="card"><div class="ico">文</div><h3>Vocabulary Builder</h3><p>Discover useful words and strengthen vocabulary through focused practice.</p></div>
+<div class="card"><div class="ico">▤</div><h3>Word Bank</h3><p>Keep useful vocabulary together for review and continued learning.</p></div>
+<div class="card"><div class="ico">♫</div><h3>Speaking & Coach Voice</h3><p>The preview includes microphone and voice-related controls for interactive practice.</p></div>
+<div class="card"><div class="ico">✦</div><h3>Daily Tip</h3><p>Short learning tips support regular practice.</p></div>
+<div class="card"><div class="ico">▥</div><h3>Streaks & Progress</h3><p>Practice-tracking elements encourage consistency and make learning rewarding.</p></div>
+<div class="card"><div class="ico">⌁</div><h3>Coach Settings</h3><p>Voice and speed controls give learners more control over the experience.</p></div>
+</div></div></section>
+<section id="workflow"><div class="wrap"><div class="head"><div class="kicker">03 / User experience</div><h2>A flexible practice journey.</h2><p>Chatty organizes learning into clear activities so learners can choose what they want to work on.</p></div><div class="steps"><div class="step"><b>STEP 01</b><h3>Choose an activity</h3><p>Select conversation, writing help, roleplay, or vocabulary practice.</p></div><div class="step"><b>STEP 02</b><h3>Interact with the coach</h3><p>Enter a prompt or use the relevant activity controls.</p></div><div class="step"><b>STEP 03</b><h3>Review and learn</h3><p>Use AI feedback, examples, and word tools to develop understanding.</p></div><div class="step"><b>STEP 04</b><h3>Build a habit</h3><p>Return to practice, review saved words, and use progress features.</p></div></div></div></section>
+<section id="technology"><div class="wrap"><div class="head"><div class="kicker">04 / Creation & technology</div><h2>Designed with Google Gemini.</h2><p>The shared project is presented through a Gemini share page and appears to have been created using Gemini's interactive building experience.</p></div><div class="stack"><span>Google Gemini</span><span>Gemini Canvas (likely authoring environment)</span><span>Interactive web interface</span><span>AI-assisted development</span></div><div class="card note"><h3>Implementation note</h3><p>The public share preview does not expose the full source code or backend configuration. Specific frameworks, hosting providers, databases, and API integrations are therefore not claimed here. Those details can be added once the implementation is confirmed.</p></div></div></section>
+<section id="showcase"><div class="wrap"><div class="head"><div class="kicker">05 / Product showcase</div><h2>Explore the interface.</h2><p>Add screenshots from the actual Chatty experience to make this a visual product presentation.</p></div><div class="showcase"><div><h3>Screenshot gallery placeholder</h3><p>Recommended screenshots: home screen, Free Conversation, Grammar & Writing Fixer, Roleplay, Vocabulary Builder, and progress display.</p></div></div></div></section>
+<section id="roadmap"><div class="wrap"><div class="head"><div class="kicker">06 / Future possibilities</div><h2>Ideas for the next version.</h2><p>Potential improvements that could make the learning experience more complete.</p></div><div class="split"><div class="card road"><div class="ico">◉</div><div><h3>Personalized learning paths</h3><p>Adapt activities to learner goals and areas they want to improve.</p></div></div><div class="card road"><div class="ico">◌</div><div><h3>More speaking practice</h3><p>Expand voice-based activities and speaking guidance.</p></div></div><div class="card road"><div class="ico">▦</div><div><h3>Structured lesson plans</h3><p>Organize activities into progressive learning paths.</p></div></div><div class="card road"><div class="ico">◷</div><div><h3>Detailed progress insights</h3><p>Show learning history and areas of improvement over time.</p></div></div></div></div></section>
+<section><div class="wrap"><div class="head"><div class="kicker">07 / Conclusion</div><h2>Practice more. Express yourself better.</h2><p>Chatty demonstrates how an AI-assisted interface can bring conversation, writing support, roleplay, and vocabulary tools into one English-learning experience. Its central idea is to make English practice accessible, varied, and engaging.</p><a class="btn primary" href="#home">Back to top ↑</a></div></div></section>
+</main><footer><div class="wrap foot"><span>Chatty — AI English Coach · Project Portfolio</span><span>Concept presentation · Created with Google Gemini</span></div></footer></body></html>
