@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1b">
+  <meta name="description" content="A.R.O.N.A. — an AI English coach designed to make English practice more approachable through conversation and practical guidance.">
+  <title>A.R.O.N.A. — AI English Coach | Project Portfolio</title>
+  <style>
+    :root {
+      --bg: #080d1b;
+      --panel: rgba(17, 27, 51, .78);
+      --panel-2: #111d36;
+      --text: #eef3ff;
+      --muted: #a7b4d0;
+      --blue: #69a8ff;
+      --purple: #a88bff;
+      --line: rgba(154, 184, 255, .17);
+      --glow: 0 0 55px rgba(92, 145, 255, .18);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(ellipse at 75% 5%, rgba(95, 105, 220, .18), transparent 32rem),
+        radial-gradient(ellipse at 5% 40%, rgba(40, 125, 210, .12), transparent 30rem), var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(18px);
+      background: rgba(8, 13, 27, .76); border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: .16em; font-size: .95rem; }
+    .brand span { color: var(--blue); }
+    .navlinks { display: flex; gap: 25px; color: var(--muted); font-size: .88rem; }
+    .navlinks a:hover { color: white; }
+    .hero { min-height: 680px; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 55px; padding-top: 70px; padding-bottom: 90px; }
+    .eyebrow { color: #a9c7ff; text-transform: uppercase; letter-spacing: .2em; font-size: .72rem; font-weight: 750; }
+    h1 { font-size: clamp(3.2rem, 8vw, 6.4rem); line-height: .98; letter-spacing: -.065em; margin: 18px 0 22px; }
+    h1 span { background: linear-gradient(100deg, #f3f6ff 15%, #85baff 55%, #b69aff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { max-width: 590px; color: var(--muted); font-size: 1.1rem; }
+    .actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 32px; }
+    .btn { padding: 12px 19px; border-radius: 9px; font-weight: 700; font-size: .9rem; border: 1px solid var(--line); transition: .2s; }
+    .btn.primary { background: linear-gradient(110deg, #4e8fe8, #806be0); border: 0; box-shadow: 0 10px 35px rgba(86, 119, 230, .25); }
+    .btn:hover { transform: translateY(-2px); }
+    .visual { position: relative; min-height: 390px; display: grid; place-items: center; }
+    .orbit { width: min(360px, 82vw); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(132, 173, 255, .25); display: grid; place-items: center; position: relative; box-shadow: var(--glow), inset 0 0 60px rgba(94, 133, 255, .08); }
+    .orbit:before, .orbit:after { content: ""; position: absolute; border: 1px solid rgba(132, 173, 255, .16); border-radius: 50%; inset: 27px; }
+    .orbit:after { inset: 58px; }
+    .core { width: 150px; height: 150px; border-radius: 34% 66% 58% 42% / 42% 39% 61% 58%; background: linear-gradient(145deg, rgba(117, 177, 255, .95), rgba(128, 102, 220, .88)); box-shadow: 0 0 70px rgba(102, 142, 255, .5), inset 0 0 30px rgba(255,255,255,.22); display: grid; place-items: center; font-size: 2.3rem; font-weight: 900; letter-spacing: .08em; animation: float 6s ease-in-out infinite; }
+    .orbit-label { position: absolute; padding: 8px 12px; border: 1px solid var(--line); background: rgba(12, 22, 43, .9); border-radius: 8px; color: #dce8ff; font-size: .76rem; }
+    .l1 { top: 12%; left: -7%; } .l2 { right: -8%; top: 27%; } .l3 { bottom: 12%; left: 2%; }
+    @keyframes float { 50% { transform: translateY(-12px) rotate(5deg); } }
+    section { padding: 82px 0; border-top: 1px solid var(--line); }
+    .section-head { max-width: 680px; margin-bottom: 35px; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.045em; line-height: 1.1; margin: 10px 0 14px; }
+    .section-head p, .muted { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .card { background: linear-gradient(145deg, rgba(20, 33, 61, .86), rgba(12, 20, 39, .88)); border: 1px solid var(--line); border-radius: 15px; padding: 24px; box-shadow: 0 12px 35px rgba(0,0,0,.12); }
+    .icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; color: #c8dcff; background: rgba(101, 151, 255, .13); border: 1px solid rgba(120, 165, 255, .2); font-size: 1.15rem; }
+    h3 { margin: 17px 0 8px; font-size: 1.08rem; }
+    .card p { color: var(--muted); font-size: .92rem; margin: 0; }
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: start; }
+    .statement { font-size: 1.25rem; color: #dce7ff; line-height: 1.55; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .pill { color: #c8d9f8; border: 1px solid var(--line); border-radius: 99px; padding: 7px 12px; font-size: .78rem; background: rgba(16, 29, 55, .6); }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; counter-reset: step; }
+    .step { padding: 20px; border-left: 1px solid rgba(123, 165, 255, .4); background: rgba(15, 26, 49, .55); border-radius: 0 12px 12px 0; }
+    .step strong { display: block; color: #9fc4ff; font-size: .75rem; letter-spacing: .12em; margin-bottom: 10px; }
+    .step p { color: var(--muted); font-size: .88rem; margin-bottom: 0; }
+    .tech { display: flex; flex-wrap: wrap; gap: 12px; }
+    .tech span { padding: 12px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: #dce7ff; }
+    .showcase { min-height: 280px; border: 1px dashed rgba(144, 177, 255, .35); border-radius: 16px; background: linear-gradient(135deg, rgba(36, 58, 99, .35), rgba(26, 26, 63, .28)); display: grid; place-items: center; text-align: center; padding: 30px; }
+    .showcase strong { display: block; font-size: 1.2rem; margin-bottom: 8px; }
+    .showcase p { max-width: 500px; color: var(--muted); margin: 0; }
+    .future { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+    .future .card { display: flex; gap: 15px; align-items: flex-start; }
+    .future .icon { flex: 0 0 42px; }
+    footer { border-top: 1px solid var(--line); padding: 30px 0 42px; color: var(--muted); font-size: .85rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; gap: 15px; padding-top: 65px; }
+      .visual { min-height: 330px; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .about, .future { grid-template-columns: 1fr; }
+      .navlinks { gap: 13px; font-size: .78rem; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 30px, 1120px); }
+      .navlinks a:nth-child(2), .navlinks a:nth-child(3) { display: none; }
+      .grid, .steps { grid-template-columns: 1fr; }
+      .hero { min-height: auto; padding-bottom: 55px; }
+      section { padding: 62px 0; }
+      .orbit { width: 290px; }
+      .core { width: 125px; height: 125px; }
+      .l1 { left: -2%; } .l2 { right: -2%; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#home">A.R.O.N.A<span>.</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#features">Features</a><a href="#technology">Technology</a><a href="#roadmap">Roadmap</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">AI project portfolio · English learning</div>
+        <h1>Meet <span>A.R.O.N.A.</span></h1>
+        <p class="lead">An AI-powered English coach built to make practicing English more approachable, practical, and conversational.</p>
+        <div class="actions">
+          <a class="btn primary" href="#about">Explore the project ↗</a>
+          <a class="btn" href="#features">Discover features</a>
+        </div>
+      </div>
+      <div class="visual" aria-label="Abstract futuristic AI visual">
+        <div class="orbit">
+          <div class="core">AI</div>
+          <div class="orbit-label l1">Learn naturally</div>
+          <div class="orbit-label l2">Practice daily</div>
+          <div class="orbit-label l3">Build confidence</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">01 / Project overview</div>
+          <h2>Technology with a clear purpose.</h2>
+          <p>A.R.O.N.A. was created around one simple idea: English learning should feel less intimidating and more like a useful conversation.</p>
+        </div>
+        <div class="about">
+          <div>
+            <p class="statement">A.R.O.N.A. stands for an AI English-coaching experience that helps learners strengthen the way they understand and use English.</p>
+            <p class="muted">Rather than focusing only on definitions or memorization, the project is designed to support practical communication through an interactive AI chat experience.</p>
+          </div>
+          <div class="card">
+            <div class="eyebrow">Project at a glance</div>
+            <h3>A.R.O.N.A. — AI English Coach</h3>
+            <p>An independently developed web-based AI assistant.</p>
+            <div class="pill-row">
+              <span class="pill">AI conversation</span><span class="pill">English practice</span><span class="pill">Web application</span><span class="pill">Responsive design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">02 / Core capabilities</div>
+          <h2>Made for real communication.</h2>
+          <p>The experience focuses on useful English skills learners can apply in everyday situations.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="icon">✦</div><h3>AI conversations</h3><p>Practice expressing ideas through an interactive conversation with an AI coach.</p></article>
+          <article class="card"><div class="icon">Aa</div><h3>Grammar guidance</h3><p>Get help understanding grammar and improving sentence construction.</p></article>
+          <article class="card"><div class="icon">文</div><h3>Vocabulary support</h3><p>Explore word meanings and learn how vocabulary works in context.</p></article>
+          <article class="card"><div class="icon">↗</div><h3>Communication practice</h3><p>Build familiarity with clearer, more natural ways to communicate in English.</p></article>
+          <article class="card"><div class="icon">◎</div><h3>Accessible web experience</h3><p>Use a browser-based interface designed to make practice straightforward.</p></article>
+          <article class="card"><div class="icon">⌁</div><h3>Practical learning support</h3><p>Get patient, focused assistance with English questions and learning goals.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">03 / How it works</div>
+          <h2>A simple learning loop.</h2>
+          <p>A.R.O.N.A. is designed to keep the interaction direct and easy to follow.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><strong>STEP 01</strong><h3>Start a conversation</h3><p>The learner asks a question or chooses something they want to practice.</p></div>
+          <div class="step"><strong>STEP 02</strong><h3>Receive guidance</h3><p>The AI generates a response based on the learner's message.</p></div>
+          <div class="step"><strong>STEP 03</strong><h3>Understand and apply</h3><p>The learner uses the explanation or example to improve their English.</p></div>
+          <div class="step"><strong>STEP 04</strong><h3>Keep practicing</h3><p>Continue with another question, example, or conversation.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="technology">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">04 / Technology stack</div>
+          <h2>Built for the web.</h2>
+          <p>The project combines a lightweight front end with a hosted AI service and server-side API handling.</p>
+        </div>
+        <div class="tech">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Groq API</span><span>Vercel</span><span>Serverless Functions</span>
+        </div>
+        <div class="card" style="margin-top:20px">
+          <h3>Architecture overview</h3>
+          <p>Browser interface → Vercel serverless API → Groq-compatible chat completions endpoint → AI response returned to the interface. API credentials are intended to remain on the server rather than in public front-end code.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="showcase">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">05 / Product showcase</div>
+          <h2>See A.R.O.N.A. in action.</h2>
+          <p>Add real screenshots of the application here to demonstrate the interface and its features.</p>
+        </div>
+        <div class="showcase">
+          <div><strong>Application screenshot area</strong><p>Replace this section with screenshots of your A.R.O.N.A. home screen, chat interface, and an example English-coaching conversation.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">06 / Future direction</div>
+          <h2>Room to grow.</h2>
+          <p>Possible next steps for expanding the project while keeping its original purpose focused on English learning.</p>
+        </div>
+        <div class="future">
+          <div class="card"><div class="icon">◉</div><div><h3>Personalized learning</h3><p>Build on learner preferences and progress to make practice more relevant.</p></div></div>
+          <div class="card"><div class="icon">♫</div><div><h3>Voice interaction</h3><p>Explore spoken conversations to support listening and speaking practice.</p></div></div>
+          <div class="card"><div class="icon">▤</div><div><h3>Learning activities</h3><p>Add structured exercises for grammar, vocabulary, and everyday communication.</p></div></div>
+          <div class="card"><div class="icon">⌂</div><div><h3>Improved accessibility</h3><p>Continue refining the interface for different screen sizes and learning needs.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="closing">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">07 / Closing statement</div>
+          <h2>Learn with confidence. Communicate with purpose.</h2>
+          <p>A.R.O.N.A. brings conversational AI and practical English support together in one accessible web project. Its goal is simple: help make every practice session a step toward clearer communication.</p>
+        </div>
+        <a class="btn primary" href="#home">Back to top ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>© <span id="year"></span> A.R.O.N.A. — AI English Coach</span>
+      <span>Project portfolio · Designed for the future of learning</span>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
